@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ポケカ相場</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ポケカ相場">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#2a2a2a;font:15px/1.5 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+header{background:#1f3a5f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:1}
+h1{font-size:17px;margin:0}header small{color:#d5deea}main{max-width:680px;margin:0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #d5d8dd}.tabs button{flex:1;min-height:44px;border:0;background:none;color:#555;font:inherit;font-size:13px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:#1f3a5f;font-weight:700;border-color:#1f3a5f}
+.row{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 16px;background:#fff;border:0;border-bottom:1px solid #e1e4e8;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.row b{display:block}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}small{color:#666;font-size:12px}
+.up{color:#1a7f37;font-weight:700}.down{color:#c62828;font-weight:700}.msg{padding:10px 16px;margin:0;font-size:13px;color:#555}.warn{color:#c62828}
+dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:680px;height:100dvh;max-height:none;background:#fff;color:inherit}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid #d5d8dd;position:sticky;top:0;background:#fff}
+.in{padding:12px 16px calc(24px + env(safe-area-inset-bottom))}h2{font-size:16px;margin:0}h3{font-size:14px;margin:20px 0 6px}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 4px;border-bottom:1px solid #e1e4e8;text-align:left;font-weight:400}td:last-child,.n{text-align:right;font-variant-numeric:tabular-nums}
+.b{min-height:44px;padding:0 16px;font:inherit;border:1px solid #1f3a5f;border-radius:4px;background:#fff;color:#1f3a5f;white-space:nowrap;cursor:pointer}.p{background:#1f3a5f;color:#fff}
+.f{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid #b8bdc5;border-radius:4px}svg{width:100%;height:auto;display:block}a{color:#1f3a5f}
+</style></head><body>
+<header><h1>ポケカ PSA10 相場</h1><small id="sub"></small></header>
+<main><div class="tabs" id="tabs"></div><p class="msg warn" id="note" hidden></p><div id="list"></div>
+<p class="msg">一覧の金額は国内の買取の目安。店や時期で変わる。<br><button class="b" id="how" style="margin:8px 0">どれくらい当たる？</button><br><a href="https://www.pokeinvest.io">Prices by PokeInvest</a>　<a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p></main>
+<dialog id="dlg"><div class="bar"><h2 id="dt"></h2><button class="b" id="close">閉じる</button></div><div class="in" id="db"></div></dialog>
+<dialog id="lock"><form class="in" id="lf" style="padding-top:calc(40px + env(safe-area-inset-top))"><h2>合言葉を入れる</h2><p>PCの show_code.bat を開くと出る12桁の数字。最初の1回だけ。</p><div class="f"><input id="code" inputmode="numeric" autocomplete="off" aria-label="合言葉"><button class="b p">開く</button></div><p class="warn" id="le"></p></form></dialog>
+<script>
+let D={cards:[],test:{}};const K='pokeca_kaitori',$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let shop={},tab='全部';try{shop=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+let rate;const yen=u=>u==null||!rate?null:Math.round(u*rate),num=v=>v==null?'－':v.toLocaleString('ja-JP');
+const en=v=>v==null?'－':num(v)+'円',pct=v=>v==null?'－':(v>0?'+':'')+(v*100).toFixed(1)+'%';
+const cls=y=>y==='上がりそう'?'up':y==='下がりそう'?'down':'';
+const usdAt=(c,d)=>(c.line||[]).filter(p=>p.d<=d).at(-1)?.p;
+// 買取の目安。自分で記録した店の値段がネットオフの実績より新しければ、そちらを元にする
+function kai(c){const s=(shop[c.id]||[]).at(-1),k=c.kai;
+if(s&&(!k?.sold||s.d>=k.sold.d)){const u=usdAt(c,s.d);return{est:Math.round(s.p*(u&&c.usd?c.usd/u:1)),why:`自分の記録 ${s.d.replaceAll('-','/')} ${num(s.p)}円`+(u?'から計算':'')}}
+if(!k)return null;
+return k.sold?{est:k.est,why:`ネットオフの買取実績 ${k.sold.d.replaceAll('-','/')} ${num(k.sold.p)}円`+(k.moved?'に、その後の海外の値動きを反映':'（その後の値動きは未反映）')}:{est:k.est,lo:k.lo,hi:k.hi,why:`買取実績がないので、ほかのカードの比率で計算（${num(k.lo)}〜${num(k.hi)}円）`}}
+function list(){$('tabs').innerHTML=['全部','上がりそう','横ばい','下がりそう'].map(t=>`<button data-t="${t}" aria-pressed="${t===tab}">${t}${t==='全部'?'':' '+D.cards.filter(c=>c.yomi===t).length}</button>`).join('');
+const L=D.cards.filter(c=>tab==='全部'||c.yomi===tab);
+$('list').innerHTML=L.map(c=>`<button class="row" data-id="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.set)}</small></span><span class="r"><span class="${cls(c.yomi)}">${esc(c.yomi)}</span>${c.m30==null?'':' '+pct(c.m30)}<br>${kai(c)?(kai(c).lo?'約':'')+en(kai(c).est):'－'}</span></button>`).join('')||'<p class="msg">当てはまるカードはない。</p>'}
+function chart(c){const L=c.line||[];if(L.length<2)return '<p>グラフは価格が2回分たまると出る。</p>';
+const W=640,H=300,l=78,r=10,t=12,b=30,T=L.map(p=>+new Date(p.d)),P=L.map(p=>p.p*(rate||1));
+const x0=T[0],x1=T.at(-1),hi=Math.max(...P)*1.05,lo=Math.min(...P)*.95,X=v=>l+(v-x0)/((x1-x0)||1)*(W-l-r),Y=v=>t+(hi-v)/((hi-lo)||1)*(H-t-b);let g='';
+for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e4e8"/><text x="${l-6}" y="${Y(v)+5}" text-anchor="end">${num(Math.round(v))}</text>`}
+for(let i=0;i<3;i++){const v=x0+(x1-x0)*i/2;g+=`<text x="${X(v)}" y="${H-8}" text-anchor="${['start','middle','end'][i]}">${new Date(v).toISOString().slice(0,10).replaceAll('-','/')}</text>`}
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="価格の推移" font-size="15" fill="#555">${g}<polyline fill="none" stroke="#1f3a5f" stroke-width="2.5" points="${T.map((v,i)=>X(v).toFixed(1)+','+Y(P[i]).toFixed(1)).join(' ')}"/></svg>`}
+function open_(title,html){$('dt').textContent=title;$('db').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
+function card(id){const c=D.cards.find(c=>c.id===id),h=shop[id]||[],y=yen(c.usd),k=kai(c);
+open_(c.name,`<small>${esc(c.set)}</small><table><tr><td>買取の目安</td><td><b>${en(k?.est)}</b></td></tr>${k?`<tr><td colspan="2" style="text-align:left"><small>${esc(k.why)}</small></td></tr>`:''}<tr><td>1か月先の読み</td><td><span class="${cls(c.yomi)}">${esc(c.yomi)}</span>${c.why?`<br><small>${esc(c.why)}</small>`:''}</td></tr><tr><td>海外の実売</td><td>${en(y)}</td></tr><tr><td>30日前と比べて</td><td>${pct(c.m30)}</td></tr><tr><td>90日前と比べて</td><td>${pct(c.m90)}</td></tr><tr><td>最近売れた数</td><td>${c.sales==null?'－':num(c.sales)+'件'}</td></tr></table>
+<h3>海外の値段の推移（今日の為替で換算）</h3>${chart(c)}<h3>店の買取価格を記録</h3><div class="f"><input id="p" inputmode="numeric" placeholder="例 67000" aria-label="買取価格（円）"><button class="b p" id="add">記録</button></div>
+${h.length?`<table>${h.slice(-10).reverse().map(s=>`<tr><td>${esc(s.d.replaceAll('-','/'))}</td><td>${en(s.p)}</td></tr>`).join('')}</table><p><button class="b" id="undo">最後の1件を消す</button></p>`:''}`);
+const put=v=>{shop[id]=v;try{localStorage.setItem(K,JSON.stringify(shop))}catch(e){alert('この端末では保存できない設定になっている')}list();card(id)};
+$('add').onclick=()=>{const p=Number($('p').value.normalize('NFKC').replace(/[,円¥\s]/g,''));if(!(p>0))return alert('金額を数字で入れてください');const n=new Date(),d=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');put([...h.filter(s=>s.d!==d),{d,p}])};
+if($('undo'))$('undo').onclick=()=>put(h.slice(0,-1))}
+$('how').onclick=()=>{const e=Object.entries(D.test),n=e.reduce((a,[,v])=>a+v.n,0);const g=D.err?`<h3>買取の目安</h3><p>買取実績のある${D.err.n}枚で、1枚ずつ実績を隠して計算してみた結果。ずれは真ん中で${Math.round(D.err.mid*100)}%、いちばん大きくて${Math.round(D.err.max*100)}%。実績や自分の記録があるカードは、それを元にするのでこれより近くなる見込み。</p>`:'';open_('当たり具合',g+'<h3>1か月先の読み</h3>'+(n?`<p>過去の値動きで同じ読み方をして、30日後と答え合わせした結果。</p><table><tr><th>読み</th><th class="n">回数</th><th class="n">当たり</th></tr>${e.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.n}</td><td>${v.n?Math.round(v.hit/v.n*100)+'%':'－'}</td></tr>`).join('')}</table><p><small>上がる・下がるは5%を超えて動いたら当たり、横ばいは5%以内なら当たり。${n<30?'回数が少ないのでまだ参考にならない。':''}</small></p>`:'<p>過去の値動きを取れたら、答え合わせの結果が出る。</p>'))};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;list()}};
+$('list').onclick=e=>{const b=e.target.closest('.row');if(b)card(b.dataset.id)};
+$('close').onclick=()=>$('dlg').close();
+function show(d){D=d;rate=D.fx?.rate;$('sub').textContent=D.made?D.made.replaceAll('-','/')+' 更新':'まだ価格がない';$('note').hidden=!D.note;$('note').textContent=D.note||'';list()}
+const CK='pokeca_code',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(e,code){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(e.salt),iterations:600000},b,{name:'AES-GCM',length:256},false,['decrypt']);
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},k,un(e.data))))}
+async function remote(){let e;try{const r=await fetch('data.enc.json');if(!r.ok)throw 0;e=await r.json()}catch(x){$('sub').textContent='価格を読み込めない。電波を確認してください';return}
+let code='';try{code=localStorage.getItem(CK)||''}catch(x){}
+if(code)try{return show(await dec(e,code))}catch(x){}
+$('lock').showModal();$('lock').oncancel=x=>x.preventDefault();
+$('lf').onsubmit=async x=>{x.preventDefault();const v=$('code').value.normalize('NFKC').replace(/\D/g,'');$('le').textContent='確認中';try{const d=await dec(e,v);try{localStorage.setItem(CK,v)}catch(y){}$('lock').close();show(d)}catch(y){$('le').textContent='合言葉が違う'}}}
+if(location.protocol==='file:'){const t=document.createElement('script');t.src='data.js';t.onload=()=>show(window.DATA);document.body.append(t)}else{remote();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('lock').open)remote()})}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>
