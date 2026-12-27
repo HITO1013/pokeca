@@ -4,70 +4,139 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ポケカ相場">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#2a2a2a;font:15px/1.5 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
-header{background:#1f3a5f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:1}
-h1{font-size:17px;margin:0}header small{color:#d5deea}main{max-width:680px;margin:0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.tabs{display:flex;background:#fff;border-bottom:1px solid #d5d8dd}.tabs button{flex:1;min-height:44px;border:0;background:none;color:#555;font:inherit;font-size:13px;border-bottom:3px solid transparent}
-.tabs button[aria-pressed=true]{color:#1f3a5f;font-weight:700;border-color:#1f3a5f}
-.row{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 16px;background:#fff;border:0;border-bottom:1px solid #e1e4e8;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.row b{display:block}.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}small{color:#666;font-size:12px}
-.up{color:#1a7f37;font-weight:700}.down{color:#c62828;font-weight:700}.msg{padding:10px 16px;margin:0;font-size:13px;color:#555}.warn{color:#c62828}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f4f5f7;color:#2a2a2a;font:15px/1.5 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+header{background:#1f3a5f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:1}h1{font-size:17px;margin:0}header small{color:#d5deea}
+main{max-width:680px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c9cdd3;padding-bottom:env(safe-area-inset-bottom)}nav div{display:flex;max-width:680px;margin:0 auto}
+nav button{flex:1;min-height:54px;border:0;background:none;font:inherit;font-size:14px;color:#555;border-top:3px solid transparent}nav button[aria-current=page]{color:#1f3a5f;font-weight:700;border-color:#1f3a5f}
+.row{display:flex;justify-content:space-between;gap:12px;width:100%;padding:11px 16px;background:#fff;border:0;border-bottom:1px solid #e1e4e8;font:inherit;color:inherit;text-align:left;cursor:pointer}.row b{display:block}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}small{color:#666;font-size:12px}h2{font-size:16px;margin:0}h3{font-size:14px;margin:22px 0 6px}.st{padding:14px 16px 6px;margin:0;font-size:13px;color:#444}
+.up{color:#1a7f37;font-weight:700}.down{color:#c62828;font-weight:700}.go{color:#1f3a5f;font-weight:700}.msg{padding:10px 16px;margin:0;font-size:13px;color:#555}.warn{color:#c62828}
+.sum{background:#fff;border-bottom:1px solid #d5d8dd;padding:14px 16px;display:flex;justify-content:space-between;align-items:end;gap:8px}.sum b{font-size:22px;font-variant-numeric:tabular-nums}
 dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:680px;height:100dvh;max-height:none;background:#fff;color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid #d5d8dd;position:sticky;top:0;background:#fff}
-.in{padding:12px 16px calc(24px + env(safe-area-inset-bottom))}h2{font-size:16px;margin:0}h3{font-size:14px;margin:20px 0 6px}
-table{border-collapse:collapse;width:100%}td,th{padding:7px 4px;border-bottom:1px solid #e1e4e8;text-align:left;font-weight:400}td:last-child,.n{text-align:right;font-variant-numeric:tabular-nums}
-.b{min-height:44px;padding:0 16px;font:inherit;border:1px solid #1f3a5f;border-radius:4px;background:#fff;color:#1f3a5f;white-space:nowrap;cursor:pointer}.p{background:#1f3a5f;color:#fff}
-.f{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid #b8bdc5;border-radius:4px}svg{width:100%;height:auto;display:block}a{color:#1f3a5f}
+.in{padding:12px 16px calc(32px + env(safe-area-inset-bottom))}table{border-collapse:collapse;width:100%}td,th{padding:8px 4px;border-bottom:1px solid #e1e4e8;text-align:left;font-weight:400}td:last-child,.n{text-align:right;font-variant-numeric:tabular-nums}
+.b{min-height:46px;padding:0 14px;font:inherit;border:1px solid #1f3a5f;border-radius:4px;background:#fff;color:#1f3a5f;cursor:pointer}.p{background:#1f3a5f;color:#fff}.d{border-color:#c62828;color:#c62828}
+.f{display:flex;gap:8px;margin:12px 0}.f .b{flex:1}input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #b8bdc5;border-radius:4px;background:#fff;color:inherit}label{display:block;margin:12px 0;font-size:13px;color:#444}
+.v{border:1px solid #c9cdd3;padding:10px 12px;margin:4px 0 8px}.v b{font-size:18px;display:block}summary{min-height:44px;display:flex;align-items:center;color:#1f3a5f;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:0 16px 10px}.tabs button{min-height:38px;padding:0 14px;border:1px solid #b8bdc5;border-radius:4px;background:#fff;font:inherit;font-size:13px;color:#444}.tabs button[aria-pressed=true]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:4px;margin:0;border:0;height:auto;width:auto;white-space:nowrap}svg{width:100%;height:auto;display:block}a{color:#1f3a5f}
 </style></head><body>
-<header><h1>ポケカ PSA10 相場</h1><small id="sub"></small></header>
-<main><div class="tabs" id="tabs"></div><p class="msg warn" id="note" hidden></p><div id="list"></div>
-<p class="msg">一覧の金額は国内の買取の目安。店や時期で変わる。<br><button class="b" id="how" style="margin:8px 0">どれくらい当たる？</button><br><a href="https://www.pokeinvest.io">Prices by PokeInvest</a>　<a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p></main>
+<header><h1 id="ttl"></h1><small id="sub"></small></header><main id="main"></main>
+<nav><div id="nav"><button data-v="own">持っているカード</button><button data-v="find">探す</button><button data-v="log">記録</button></div></nav>
 <dialog id="dlg"><div class="bar"><h2 id="dt"></h2><button class="b" id="close">閉じる</button></div><div class="in" id="db"></div></dialog>
-<dialog id="lock"><form class="in" id="lf" style="padding-top:calc(40px + env(safe-area-inset-top))"><h2>合言葉を入れる</h2><p>PCの show_code.bat を開くと出る12桁の数字。最初の1回だけ。</p><div class="f"><input id="code" inputmode="numeric" autocomplete="off" aria-label="合言葉"><button class="b p">開く</button></div><p class="warn" id="le"></p></form></dialog>
+<dialog id="lock"><form class="in" id="lf" style="padding-top:calc(40px + env(safe-area-inset-top))"><h2>合言葉を入れる</h2><p>PCの show_code.bat を開くと出る12桁の数字。最初の1回だけ。</p><input id="code" inputmode="numeric" autocomplete="off" aria-label="合言葉"><div class="f"><button class="b p">開く</button></div><p class="warn" id="le"></p></form></dialog>
+<div id="toast" popover="manual"></div>
 <script>
-let D={cards:[],test:{}};const K='pokeca_kaitori',$=i=>document.getElementById(i);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let shop={},tab='全部';try{shop=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-let rate;const yen=u=>u==null||!rate?null:Math.round(u*rate),num=v=>v==null?'－':v.toLocaleString('ja-JP');
-const en=v=>v==null?'－':num(v)+'円',pct=v=>v==null?'－':(v>0?'+':'')+(v*100).toFixed(1)+'%';
-const cls=y=>y==='上がりそう'?'up':y==='下がりそう'?'down':'';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let D={cards:[],test:{}},rate,view='own',q='',flt='全部',back=null;
+// S.lots 持っている1枚ごと / S.sales 売ったもの / S.fav 気になる / S.mine 自分で足したカード / shop 店の買取価格
+let S={lots:[],sales:[],fav:[],mine:[],saved:'',...load('pokeca_v2',{})},shop=load('pokeca_kaitori',{});
+function keep(){try{localStorage.setItem('pokeca_v2',JSON.stringify(S));localStorage.setItem('pokeca_kaitori',JSON.stringify(shop));return true}catch(e){alert('この端末では保存できない設定になっています');return false}}
+const today=()=>{const n=new Date();return[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-')};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),ds=d=>(d||'').replaceAll('-','/');
+const num=v=>v==null?'－':Math.round(v).toLocaleString('ja-JP'),en=v=>v==null?'－':num(v)+'円',pm=v=>v==null?'－':(v>0?'+':'')+num(v)+'円',pct=v=>v==null?'－':(v>0?'+':'')+(v*100).toFixed(1)+'%',pc=v=>v>0?'up':v<0?'down':'';
+function money(s){s=String(s).normalize('NFKC').replace(/[,円¥\\\s]/g,'');const m=s.match(/^(\d+(?:\.\d+)?)万(\d*)$/);if(m)return Math.round(m[1]*1e4)+Number(m[2]||0);return /^\d+$/.test(s)?Number(s):null}
+const all=()=>[...D.cards,...S.mine],card=id=>all().find(c=>c.id===id)||{id,name:'一覧から消えたカード',set:'',line:[]};
+const lots=id=>S.lots.filter(l=>l.card===id),yen=u=>u==null||!rate?null:u*rate;
 const usdAt=(c,d)=>(c.line||[]).filter(p=>p.d<=d).at(-1)?.p;
-// 買取の目安。自分で記録した店の値段がネットオフの実績より新しければ、そちらを元にする
 function kai(c){const s=(shop[c.id]||[]).at(-1),k=c.kai;
-if(s&&(!k?.sold||s.d>=k.sold.d)){const u=usdAt(c,s.d);return{est:Math.round(s.p*(u&&c.usd?c.usd/u:1)),why:`自分の記録 ${s.d.replaceAll('-','/')} ${num(s.p)}円`+(u?'から計算':'')}}
+if(s&&(!k?.sold||s.d>=k.sold.d)){const u=usdAt(c,s.d),n=days(s.d,today());return{est:s.p*(u&&c.usd?c.usd/u:1),real:n<=14,ok:n<=14||!!u,why:`自分で見た店の値段 ${ds(s.d)} ${en(s.p)}`+(n>14?(u?'に、その後の海外の値動きを反映':'（古いので見直しを）'):'')}}
 if(!k)return null;
-return k.sold?{est:k.est,why:`ネットオフの買取実績 ${k.sold.d.replaceAll('-','/')} ${num(k.sold.p)}円`+(k.moved?'に、その後の海外の値動きを反映':'（その後の値動きは未反映）')}:{est:k.est,lo:k.lo,hi:k.hi,why:`買取実績がないので、ほかのカードの比率で計算（${num(k.lo)}〜${num(k.hi)}円）`}}
-function list(){$('tabs').innerHTML=['全部','上がりそう','横ばい','下がりそう'].map(t=>`<button data-t="${t}" aria-pressed="${t===tab}">${t}${t==='全部'?'':' '+D.cards.filter(c=>c.yomi===t).length}</button>`).join('');
-const L=D.cards.filter(c=>tab==='全部'||c.yomi===tab);
-$('list').innerHTML=L.map(c=>`<button class="row" data-id="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.set)}</small></span><span class="r"><span class="${cls(c.yomi)}">${esc(c.yomi)}</span>${c.m30==null?'':' '+pct(c.m30)}<br>${kai(c)?(kai(c).lo?'約':'')+en(kai(c).est):'－'}</span></button>`).join('')||'<p class="msg">当てはまるカードはない。</p>'}
-function chart(c){const L=c.line||[];if(L.length<2)return '<p>グラフは価格が2回分たまると出る。</p>';
-const W=640,H=300,l=78,r=10,t=12,b=30,T=L.map(p=>+new Date(p.d)),P=L.map(p=>p.p*(rate||1));
-const x0=T[0],x1=T.at(-1),hi=Math.max(...P)*1.05,lo=Math.min(...P)*.95,X=v=>l+(v-x0)/((x1-x0)||1)*(W-l-r),Y=v=>t+(hi-v)/((hi-lo)||1)*(H-t-b);let g='';
-for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e4e8"/><text x="${l-6}" y="${Y(v)+5}" text-anchor="end">${num(Math.round(v))}</text>`}
-for(let i=0;i<3;i++){const v=x0+(x1-x0)*i/2;g+=`<text x="${X(v)}" y="${H-8}" text-anchor="${['start','middle','end'][i]}">${new Date(v).toISOString().slice(0,10).replaceAll('-','/')}</text>`}
-return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="価格の推移" font-size="15" fill="#555">${g}<polyline fill="none" stroke="#1f3a5f" stroke-width="2.5" points="${T.map((v,i)=>X(v).toFixed(1)+','+Y(P[i]).toFixed(1)).join(' ')}"/></svg>`}
-function open_(title,html){$('dt').textContent=title;$('db').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
-function card(id){const c=D.cards.find(c=>c.id===id),h=shop[id]||[],y=yen(c.usd),k=kai(c);
-open_(c.name,`<small>${esc(c.set)}</small><table><tr><td>買取の目安</td><td><b>${en(k?.est)}</b></td></tr>${k?`<tr><td colspan="2" style="text-align:left"><small>${esc(k.why)}</small></td></tr>`:''}<tr><td>1か月先の読み</td><td><span class="${cls(c.yomi)}">${esc(c.yomi)}</span>${c.why?`<br><small>${esc(c.why)}</small>`:''}</td></tr><tr><td>海外の実売</td><td>${en(y)}</td></tr><tr><td>30日前と比べて</td><td>${pct(c.m30)}</td></tr><tr><td>90日前と比べて</td><td>${pct(c.m90)}</td></tr><tr><td>最近売れた数</td><td>${c.sales==null?'－':num(c.sales)+'件'}</td></tr></table>
-<h3>海外の値段の推移（今日の為替で換算）</h3>${chart(c)}<h3>店の買取価格を記録</h3><div class="f"><input id="p" inputmode="numeric" placeholder="例 67000" aria-label="買取価格（円）"><button class="b p" id="add">記録</button></div>
-${h.length?`<table>${h.slice(-10).reverse().map(s=>`<tr><td>${esc(s.d.replaceAll('-','/'))}</td><td>${en(s.p)}</td></tr>`).join('')}</table><p><button class="b" id="undo">最後の1件を消す</button></p>`:''}`);
-const put=v=>{shop[id]=v;try{localStorage.setItem(K,JSON.stringify(shop))}catch(e){alert('この端末では保存できない設定になっている')}list();card(id)};
-$('add').onclick=()=>{const p=Number($('p').value.normalize('NFKC').replace(/[,円¥\s]/g,''));if(!(p>0))return alert('金額を数字で入れてください');const n=new Date(),d=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');put([...h.filter(s=>s.d!==d),{d,p}])};
-if($('undo'))$('undo').onclick=()=>put(h.slice(0,-1))}
-$('how').onclick=()=>{const e=Object.entries(D.test),n=e.reduce((a,[,v])=>a+v.n,0);const g=D.err?`<h3>買取の目安</h3><p>買取実績のある${D.err.n}枚で、1枚ずつ実績を隠して計算してみた結果。ずれは真ん中で${Math.round(D.err.mid*100)}%、いちばん大きくて${Math.round(D.err.max*100)}%。実績や自分の記録があるカードは、それを元にするのでこれより近くなる見込み。</p>`:'';open_('当たり具合',g+'<h3>1か月先の読み</h3>'+(n?`<p>過去の値動きで同じ読み方をして、30日後と答え合わせした結果。</p><table><tr><th>読み</th><th class="n">回数</th><th class="n">当たり</th></tr>${e.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.n}</td><td>${v.n?Math.round(v.hit/v.n*100)+'%':'－'}</td></tr>`).join('')}</table><p><small>上がる・下がるは5%を超えて動いたら当たり、横ばいは5%以内なら当たり。${n<30?'回数が少ないのでまだ参考にならない。':''}</small></p>`:'<p>過去の値動きを取れたら、答え合わせの結果が出る。</p>'))};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;list()}};
-$('list').onclick=e=>{const b=e.target.closest('.row');if(b)card(b.dataset.id)};
-$('close').onclick=()=>$('dlg').close();
-function show(d){D=d;rate=D.fx?.rate;$('sub').textContent=D.made?D.made.replaceAll('-','/')+' 更新':'まだ価格がない';$('note').hidden=!D.note;$('note').textContent=D.note||'';list()}
+return k.sold?{est:k.est,ok:k.moved,why:`ネットオフの買取実績 ${ds(k.sold.d)} ${en(k.sold.p)}`+(k.moved?'に、その後の海外の値動きを反映':'（その後の値動きは未反映）')}:{est:k.est,ok:false,why:'買取実績がないので、ほかのカードの比率で計算'}}
+function avg14(c){if(c._a)return c._a;const L=c.line||[],o=[];if(!L.length)return c._a=o;let i=0,t=Date.parse(L[0].d);const v=[],e=Date.parse(today());
+for(;t<=e;t+=864e5){while(i+1<L.length&&Date.parse(L[i+1].d)<=t)i++;v.push(L[i].p);if(v.length>=14){let s=0;for(let k=v.length-14;k<v.length;k++)s+=v[k];o.push({t,a:s/14})}}return c._a=o}
+const goal=l=>l.goal||(l.buy>0?Math.round(l.buy*1.3):null);
+// 売り時の判定。目標は値動きの記録がなくても見る。言葉は1つだけ出す
+function judge(l){const c=card(l.card),k=kai(c),g=goal(l);if(!k)return{w:'店の値段を入れてください',y:'まだ目安を出せる記録がありません',n:0};
+const net=k.est,e=k.real?0:Math.min(.5,D.err?.mid??.2),gain=net-l.buy,o={net,gain,lo:net*(1-e),hi:net*(1+e)},thin=c.sales!=null&&c.sales<5,A=avg14(c);
+if(g&&k.real&&net>=g)return{...o,w:'売り時',y:`店の値段が目標の${en(g)}に届いています`,n:4,c:'up'};
+if(g&&k.ok&&o.lo>=g)return{...o,w:'売り時かも',y:`目標の${en(g)}に届いていそうです。店の値段を確認`,n:3,c:'up'};
+if(g&&net>=g)return{...o,w:'店の値段を確認',y:`目標の${en(g)}に届いているかもしれません`,n:3,c:'go'};
+if(A.length>=30&&days(c.last,today())<=45){const from=Math.max(Date.parse(l.date),A[0].t),B=A.filter(x=>x.t>=from),hi=B.length?Math.max(...B.map(x=>x.a)):0,dd=hi?A.at(-1).a/hi-1:0;o.dd=dd;
+if(gain>0&&dd<=-.15)return{...o,w:thin?'店の値段を確認':'売りを検討',y:`買ってからの高値より${Math.round(-dd*100)}%下がっています`+(thin?'（売れた数が少なく参考）':''),n:3,c:'down'};
+if(net<l.buy*.8&&c.yomi==='下がりそう')return{...o,w:'下落中',y:'買った値段より2割以上低く、まだ下がっています',n:2,c:'down'};
+return{...o,w:'持ち続ける',y:g?`目標の${en(g)}まであと${en(g-net)}`:'目標の金額を入れると、届いたときに分かります',n:0}}
+return{...o,w:'様子見',y:g?`目標の${en(g)}まであと${en(Math.max(0,g-net))}。値動きの記録がたまると下がり始めも分かります`:'目標の金額を入れてください',n:0}}
+function group(){const m=new Map();for(const l of S.lots){const j=judge(l);if(!m.has(l.card))m.set(l.card,{c:card(l.card),n:0,buy:0,net:0,un:0,j});const g=m.get(l.card);g.n++;if(j.net==null)g.un++;else{g.buy+=l.buy;g.net+=j.net}if(j.n>g.j.n)g.j=j}return[...m.values()].sort((a,b)=>b.j.n-a.j.n||b.net-a.net)}
+const ownRow=g=>`<button class="row" data-id="${esc(g.c.id)}"><span><b>${esc(g.c.name)}${g.n>1?` ×${g.n}`:''}</b><small>${esc(g.c.set)}</small><br><span class="${g.j.c||''}">${esc(g.j.w)}</span></span><span class="r">${g.un===g.n?'－':en(g.net)}<br><span class="${pc(g.net-g.buy)}">${g.un===g.n?'':pm(g.net-g.buy)}</span></span></button>`;
+const V={own(){const G=group();if(!G.length)return `<p class="msg" style="font-size:15px;padding:24px 16px 8px">持っているカードを登録すると、売り時をここで知らせます。</p><div class="in"><button class="b p" data-go="find">カードを探して登録する</button></div>`;
+const T=G.filter(g=>g.j.n).slice(0,3),net=G.reduce((a,g)=>a+g.net,0),buy=G.reduce((a,g)=>a+g.buy,0),un=G.reduce((a,g)=>a+g.un,0);
+return `<div class="sum"><span><small>今売ったら（目安）${S.lots.length}枚</small><br><b>${en(net)}</b></span><span class="r ${pc(net-buy)}">${pm(net-buy)}</span></div>${un?`<p class="msg">値段の分からない${un}枚は合計に入っていません。</p>`:''}`+
+(T.length?`<h2 class="st">今日見るカード</h2>${T.map(g=>`<button class="row" data-id="${esc(g.c.id)}"><span><b>${esc(g.c.name)}</b><span class="${g.j.c||''}">${esc(g.j.w)}</span><br><small>${esc(g.j.y)}</small></span></button>`).join('')}`:'')+
+`<h2 class="st">持っているカード</h2>${G.map(ownRow).join('')}<p class="msg">金額は目安です。実際の買取は2〜3割ずれることがあります。売る前に店の値段を確認してください。</p>`+(needBackup()?`<p class="msg warn">記録の控えを${S.saved?'30日以上':'まだ一度も'}取っていません。「記録」から書き出せます。</p>`:'')},
+find(){return `<div style="padding:12px 16px 10px"><input id="q" type="search" placeholder="名前か番号（例 リザードン、217）" aria-label="カードを探す" value="${esc(q)}"></div><div class="tabs">${['全部','持っている','気になる'].map(t=>`<button data-f="${t}" aria-pressed="${t===flt}">${t}</button>`).join('')}</div><div id="res">${res()}</div>`},
+log(){const Y={};for(const s of S.sales)(Y[s.date.slice(0,4)]??=[]).push(s);const ks=Object.keys(Y).sort().reverse();
+return (ks.length?ks.map(y=>{const t=Y[y].reduce((a,s)=>a+s.got-s.buy,0);return `<div class="sum"><span><small>${y}年に売った分　${Y[y].length}枚</small><br><b class="${pc(t)}">${pm(t)}</b></span></div>${Y[y].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<button class="row" data-sale="${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${ds(s.date)}${s.shop?'　'+esc(s.shop):''}</small></span><span class="r">${en(s.got)}<br><span class="${pc(s.got-s.buy)}">${pm(s.got-s.buy)}</span></span></button>`).join('')}`}).join('')+'<p class="msg">利益が出たら申告が要る場合があります。税務署か税理士に確認してください。</p>':'<p class="msg" style="padding-top:24px">売ったカードがここに残ります。</p>')+
+`<h2 class="st">記録の控え</h2><p class="msg">持っているカードと売った記録は、この端末の中だけにあります。機種変更や故障に備えて、ときどき書き出してください。${S.saved?`<br>前回 ${ds(S.saved)}`:''}</p><div class="f" style="margin:0 16px"><button class="b p" id="out">書き出す</button><button class="b" id="inb">読み込む</button></div><input type="file" id="file" accept=".json,application/json" hidden>
+<h2 class="st">このアプリについて</h2><div style="padding:0 16px"><button class="b" id="how">目安はどれくらい当たる？</button></div><p class="msg">海外の値段は海外で売れた額の中央値で、国内の買取とは別の動きをします。<br><a href="https://www.pokeinvest.io">Prices by PokeInvest</a>　<a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>`}};
+const needBackup=()=>S.lots.length+S.sales.length>0&&(!S.saved||days(S.saved,today())>=30);
+const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s#＆&]/g,'');
+function res(){const w=q.trim().split(/\s+/).map(norm).filter(Boolean),L=all().filter(c=>w.every(x=>norm(c.name+c.set).includes(x))&&(flt==='全部'||(flt==='持っている'?lots(c.id).length:S.fav.includes(c.id))));
+return L.map(c=>{const n=lots(c.id).length;return `<button class="row" data-id="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.set)}</small></span><span class="r">${en(kai(c)?.est)}<br>${n?`<span class="go">持っている ${n}枚</span>`:S.fav.includes(c.id)?'<small>気になる</small>':''}</span></button>`}).join('')+`<p class="msg">${L.length?L.length+'枚。金額は買取の目安。':'見つかりません。'}</p><div style="padding:0 16px"><button class="b" id="mine">一覧にないカードを自分で足す</button></div>`}
+function draw(){$('ttl').textContent={own:'持っているカード',find:'カードを探す',log:'記録'}[view];$('sub').textContent=D.made?'価格 '+ds(D.made)+' 時点'+(D.note?'（一部は前の価格）':''):'';
+for(const b of $('nav').children)b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('main').innerHTML=V[view]()}
+function toast(t){const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover();clearTimeout(e._t);e._t=setTimeout(()=>e.hidePopover(),1800)}catch(x){}}
+function open_(t,h,b){$('dt').textContent=t;$('db').innerHTML=h;back=b||null;$('close').textContent=b?'戻る':'閉じる';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function shut(){if(back)back();else $('dlg').close()}
+function chart(c){const L=c.line||[];if(L.length<2)return '<p><small>グラフは値動きの記録が取れると出ます。</small></p>';
+const W=640,H=300,l=78,r=10,t=12,b=30,T=L.map(p=>Date.parse(p.d)),P=L.map(p=>p.p*(rate||1)),x0=T[0],x1=T.at(-1),hi=Math.max(...P)*1.05,lo=Math.min(...P)*.95,X=v=>l+(v-x0)/((x1-x0)||1)*(W-l-r),Y=v=>t+(hi-v)/((hi-lo)||1)*(H-t-b);let g='';
+for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e4e8"/><text x="${l-6}" y="${Y(v)+5}" text-anchor="end">${num(v)}</text>`}
+for(let i=0;i<3;i++){const v=x0+(x1-x0)*i/2;g+=`<text x="${X(v)}" y="${H-8}" text-anchor="${['start','middle','end'][i]}">${ds(new Date(v).toISOString().slice(0,10))}</text>`}
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="海外の値段の推移" font-size="15" fill="#555">${g}<polyline fill="none" stroke="#1f3a5f" stroke-width="2.5" points="${T.map((v,i)=>X(v).toFixed(1)+','+Y(P[i]).toFixed(1)).join(' ')}"/></svg>`}
+function detail(id){const c=card(id),k=kai(c),L=lots(id),J=L.map(judge),j=J.slice().sort((a,b)=>b.n-a.n)[0],h=shop[id]||[],e=k?.real?0:Math.min(.5,D.err?.mid??.2),t=D.test?.[c.yomi];
+open_(c.name,`<small>${esc(c.set)}</small>${j?`<div class="v"><b class="${j.c||''}">${esc(j.w)}</b>${esc(j.y)}</div>`:''}
+<table><tr><td>買取の目安</td><td><b>${en(k?.est)}</b>${k&&e?`<br><small>${num(k.est*(1-e))}〜${en(k.est*(1+e))}</small>`:''}</td></tr>${k?`<tr><td colspan="2" style="text-align:left"><small>${esc(k.why)}</small></td></tr>`:''}</table>
+<div class="f"><button class="b ${L.length?'':'p'}" id="add">${L.length?'もう1枚登録':'持っているカードに登録'}</button><button class="b ${L.length?'p':''}" id="sp">店の値段を記録</button></div>
+${L.length?`<h3>持っている${L.length}枚</h3>${L.map((l,i)=>`<div style="border-bottom:1px solid #e1e4e8;padding:8px 0"><div style="display:flex;justify-content:space-between"><span>${en(l.buy)}で購入<br><small>${ds(l.date)}　目標 ${en(goal(l))}${l.goal?'':goal(l)?'（仮）':''}</small></span><span class="r ${pc(J[i].gain)}">${pm(J[i].gain)}</span></div>${l.memo?`<small>${esc(l.memo)}</small>`:''}<div class="f" style="margin:8px 0 0"><button class="b" data-sell="${esc(l.id)}">売った</button><button class="b" data-edit="${esc(l.id)}">直す</button></div></div>`).join('')}`:`<div class="f"><button class="b" id="fav">${S.fav.includes(id)?'「気になる」から外す':'「気になる」に入れる'}</button></div>`}
+<details><summary>海外の値段と値動き</summary><table><tr><td>海外で売れた値段</td><td>${en(yen(c.usd))}</td></tr><tr><td>30日前と比べて</td><td>${pct(c.m30)}</td></tr><tr><td>90日前と比べて</td><td>${pct(c.m90)}</td></tr><tr><td>最近売れた数</td><td>${c.sales==null?'－':num(c.sales)+'件'}${c.sales<5?'<br><small>少なく、値段は参考</small>':''}</td></tr><tr><td>1か月先の読み</td><td>${esc(c.yomi||'－')}${t?.n?`<br><small>過去${t.n}回中${t.hit}回当たり</small>`:c.why?`<br><small>${esc(c.why)}</small>`:''}</td></tr></table>${chart(c)}</details>
+${h.length?`<details><summary>記録した店の値段（${h.length}件）</summary><table>${h.slice(-20).reverse().map(s=>`<tr><td>${ds(s.d)}${s.w?`<br><small>${esc(s.w)}</small>`:''}</td><td>${en(s.p)}</td></tr>`).join('')}</table><div class="f"><button class="b" id="undo">最後の1件を消す</button></div></details>`:''}
+${id.startsWith('my_')&&!L.length?'<div class="f"><button class="b d" id="delc">このカードを一覧から消す</button></div>':''}`);
+const again=()=>{draw();detail(id)},done=t=>{if(keep()){again();toast(t)}};
+$('add').onclick=()=>lotForm(id,null,again);$('sp').onclick=()=>shopForm(id,again);
+if($('fav'))$('fav').onclick=()=>{S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];done('保存しました')};
+if($('undo'))$('undo').onclick=()=>{shop[id]=h.slice(0,-1);done('消しました')};
+if($('delc'))$('delc').onclick=()=>{if(confirm('このカードを消しますか')){S.mine=S.mine.filter(x=>x.id!==id);delete shop[id];keep();$('dlg').close();draw()}};
+for(const b of $('db').querySelectorAll('[data-sell]'))b.onclick=()=>sellForm(b.dataset.sell,again);for(const b of $('db').querySelectorAll('[data-edit]'))b.onclick=()=>lotForm(id,b.dataset.edit,again)}
+const fld=(id,t,v='',a='')=>`<label>${t}<input id="${id}" value="${esc(v)}" ${a}></label>`,yn='inputmode="text" autocomplete="off"',go=t=>`<div class="f"><button class="b p">${t}</button></div>`;
+function need(i,t){const v=money($(i).value);if(v==null)alert(t+'を数字で入れてください（例 65000、6.5万）');return v}
+function dateOk(i){const v=$(i).value;if(!v||v>today()){alert('日付を確認してください');return null}return v}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function lotForm(id,lid,b){const l=S.lots.find(x=>x.id===lid),c=card(id);open_(l?'登録を直す':'持っているカードに登録',`<p style="margin:0"><b>${esc(c.name)}</b><br><small>${esc(c.set)}</small></p>${l?'':'<p class="msg" style="padding:6px 0">同じ名前の別カードがあります。ケースのラベルの番号を確認してください。</p>'}<form>${fld('fb','買った値段（円）自分で引いたなら0',l?l.buy:'',yn+' required')}${fld('fd','買った日（だいたいでよい）',l?l.date:today(),`type="date" max="${today()}" required`)}${l?'':fld('fn','枚数',1,'type="number" min="1" max="50" inputmode="numeric"')}${fld('fg','いくらになったら売りたいか（空なら買った値段の1.3倍）',l?.goal||'',yn)}${fld('fm','メモ（買った店など。なくてよい）',l?.memo||'')}${go('保存する')}</form>${l?'<div class="f"><button class="b d" id="del">この1枚の登録を消す</button></div>':''}`,b);
+$('db').querySelector('form').onsubmit=e=>{e.preventDefault();const buy=need('fb','買った値段');if(buy==null)return;const date=dateOk('fd');if(!date)return;let g=null;if($('fg').value.trim()){g=need('fg','売りたい値段');if(g==null)return}
+const o={buy,date,goal:g||null,memo:$('fm').value.trim()};if(l)Object.assign(l,o);else for(let i=Math.min(50,Math.max(1,Number($('fn').value)||1));i--;)S.lots.push({id:uid('l'),card:id,...o});S.fav=S.fav.filter(x=>x!==id);if(keep()){b();toast('保存しました')}};
+if(l)$('del').onclick=()=>{if(confirm('この1枚の登録を消しますか。売ったときは「売った」から記録してください')){S.lots=S.lots.filter(x=>x!==l);keep();b();toast('消しました')}}}
+function shopForm(id,b){open_('店の値段を記録',`<p style="margin:0"><b>${esc(card(id).name)}</b><br><small>PSA10の買取価格を入れてください。目安がこの金額を元に計算し直されます。</small></p><form>${fld('sp1','買取価格（円）','',yn+' required')}${fld('sw','店の名前（なくてよい）')}${fld('sd','見た日',today(),`type="date" max="${today()}" required`)}${go('保存する')}</form>`,b);
+$('db').querySelector('form').onsubmit=e=>{e.preventDefault();const p=need('sp1','買取価格');if(!p)return;const d=dateOk('sd');if(!d)return;const n={d,p,w:$('sw').value.trim()};shop[id]=[...(shop[id]||[]).filter(s=>!(s.d===d&&(s.w||'')===n.w)),n].sort((a,b)=>a.d.localeCompare(b.d)||a.p-b.p);if(keep()){b();toast('保存しました')}}}
+function sellForm(lid,b){const l=S.lots.find(x=>x.id===lid),c=card(l.card);open_('売った記録',`<p style="margin:0"><b>${esc(c.name)}</b><br><small>${en(l.buy)}で購入</small></p><form>${fld('g','受け取った金額（手数料・送料を引いたあと）','',yn+' required')}${fld('gd','売った日',today(),`type="date" max="${today()}" required`)}${fld('gs','売った先（なくてよい）')}${go('保存する')}</form>`,b);
+$('db').querySelector('form').onsubmit=e=>{e.preventDefault();const got=need('g','受け取った金額');if(got==null)return;const d=dateOk('gd');if(!d)return;S.sales.push({id:uid('s'),name:c.name+' '+c.set,buy:l.buy,got,date:d,shop:$('gs').value.trim(),lot:l});S.lots=S.lots.filter(x=>x!==l);if(keep()){b();toast(`記録しました　${pm(got-l.buy)}`)}}}
+function sale(id){const s=S.sales.find(x=>x.id===id);open_('売った記録',`<b>${esc(s.name)}</b><table><tr><td>買った値段</td><td>${en(s.buy)}</td></tr><tr><td>買った日</td><td>${ds(s.lot?.date)}</td></tr><tr><td>受け取った金額</td><td>${en(s.got)}</td></tr><tr><td>売った日</td><td>${ds(s.date)}</td></tr><tr><td>売った先</td><td>${esc(s.shop||'－')}</td></tr><tr><td>損益</td><td class="${pc(s.got-s.buy)}">${pm(s.got-s.buy)}</td></tr></table><div class="f"><button class="b" id="rev">取り消して、持っているカードに戻す</button></div>`);
+$('rev').onclick=()=>{if(!confirm('この記録を取り消しますか'))return;S.sales=S.sales.filter(x=>x!==s);S.lots.push(s.lot);keep();$('dlg').close();draw();toast('戻しました')}}
+function mine(){open_('カードを自分で足す',`<p class="msg" style="padding:0">海外の値段は自動で入りません。店の値段を記録すると目安が出ます。</p><form>${fld('mn','カードの名前',q,'required')}${fld('ms','パック名と番号（ラベルの番号）','','required')}${go('足す')}</form>`);
+$('db').querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('mn').value.trim(),s=$('ms').value.trim();if(!n||!s)return;const c={id:uid('my_'),name:n,set:s};S.mine.push(c);if(keep()){draw();detail(c.id);toast('足しました')}}}
+function how(){const e=Object.entries(D.test||{}),n=e.reduce((a,[,v])=>a+v.n,0),R=D.rule;open_('目安の当たり具合',(D.err?`<h3>買取の目安</h3><p>買取実績のある${D.err.n}枚で、1枚ずつ実績を隠して計算してみた結果。ずれは真ん中で${Math.round(D.err.mid*100)}%、いちばん大きくて${Math.round(D.err.max*100)}%。</p>`:'')+
+'<h3>「売りを検討」のルール</h3>'+(R?.n?`<p>買って利益が出ているときに、高値から下がったら売る。過去の${R.n}回で、半年間持ち続けた場合と比べた結果。</p><table><tr><th>売る合図</th><th class="n">売った場合</th><th class="n">持ち続けた場合</th></tr>${R.rows.map(r=>`<tr><td>高値から${r.x}%下落</td><td class="n">${pct(r.sell)}</td><td>${pct(r.hold)}</td></tr>`).join('')}</table><p><small>海外の値段での平均。今は15%を使っています。</small></p>`:'<p>高値から15%下がったら知らせます。15%は仮の数字で、過去の値動きが取れたら、ここに確かめた結果が出ます。</p>')+
+'<h3>1か月先の読み</h3>'+(n?`<table><tr><th>読み</th><th class="n">回数</th><th class="n">当たり</th></tr>${e.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.n}</td><td>${v.n?Math.round(v.hit/v.n*100)+'%':'－'}</td></tr>`).join('')}</table>`:'<p>過去の値動きが取れたら、答え合わせの結果が出ます。</p>'))}
+async function out(){const n=`ポケカ記録_${today()}.json`,t=JSON.stringify({app:'pokeca',S,shop}),f=new File([t],n,{type:'application/json'});
+try{if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}catch(e){if(e.name!=='AbortError')alert('書き出せませんでした');return}S.saved=today();keep();draw();toast('書き出しました')}
+async function inp(f){let o;try{o=JSON.parse(await f.text());if(o.app!=='pokeca'||!Array.isArray(o.S?.lots)||!Array.isArray(o.S?.sales)||typeof o.shop!=='object'||!o.shop)throw 0}catch(e){return alert('このアプリの控えではないようです')}
+if(confirm(`今の記録（${S.lots.length}枚）を、控えの記録（${o.S.lots.length}枚）に入れ替えますか`)){S={lots:[],sales:[],fav:[],mine:[],saved:'',...o.S};shop=o.shop;keep();draw();toast('読み込みました')}}
+$('nav').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;draw();scrollTo(0,0)}};$('close').onclick=shut;$('dlg').oncancel=e=>{if(back){e.preventDefault();shut()}};
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)detail(d.id);else if(d.sale)sale(d.sale);else if(d.go){view=d.go;draw()}else if(d.f){flt=d.f;draw()}else if(b.id==='mine')mine();else if(b.id==='how')how();else if(b.id==='out')out();else if(b.id==='inb')$('file').click()};
+$('main').oninput=e=>{if(e.target.id==='q'){q=e.target.value;$('res').innerHTML=res()}};$('main').onchange=e=>{if(e.target.id==='file'&&e.target.files[0]){inp(e.target.files[0]);e.target.value=''}};
+function show(d){D=d;rate=D.fx?.rate;if(document.activeElement?.id!=='q')draw()}
 const CK='pokeca_code',un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dec(e,code){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(e.salt),iterations:600000},b,{name:'AES-GCM',length:256},false,['decrypt']);
 return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},k,un(e.data))))}
-async function remote(){let e;try{const r=await fetch('data.enc.json');if(!r.ok)throw 0;e=await r.json()}catch(x){$('sub').textContent='価格を読み込めない。電波を確認してください';return}
-let code='';try{code=localStorage.getItem(CK)||''}catch(x){}
-if(code)try{return show(await dec(e,code))}catch(x){}
+let lastE='';
+async function remote(){let e;try{const r=await fetch('data.enc.json');if(!r.ok)throw 0;e=await r.json()}catch(x){if(!D.made)$('sub').textContent='価格を読み込めません。電波を確認してください';return}
+if(e.iv===lastE)return;let code='';try{code=localStorage.getItem(CK)||''}catch(x){}
+if(code)try{const d=await dec(e,code);lastE=e.iv;return show(d)}catch(x){}
 $('lock').showModal();$('lock').oncancel=x=>x.preventDefault();
-$('lf').onsubmit=async x=>{x.preventDefault();const v=$('code').value.normalize('NFKC').replace(/\D/g,'');$('le').textContent='確認中';try{const d=await dec(e,v);try{localStorage.setItem(CK,v)}catch(y){}$('lock').close();show(d)}catch(y){$('le').textContent='合言葉が違う'}}}
-if(location.protocol==='file:'){const t=document.createElement('script');t.src='data.js';t.onload=()=>show(window.DATA);document.body.append(t)}else{remote();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('lock').open)remote()})}
+$('lf').onsubmit=async x=>{x.preventDefault();const v=$('code').value.normalize('NFKC').replace(/\D/g,'');$('le').textContent='確認中';try{const d=await dec(e,v);lastE=e.iv;try{localStorage.setItem(CK,v)}catch(y){}$('lock').close();show(d)}catch(y){$('le').textContent='合言葉が違います'}}}
+draw();navigator.storage?.persist?.();
+if(location.protocol==='file:'){const t=document.createElement('script');t.src='data.js';t.onload=()=>show(window.DATA);document.body.append(t)}else{$('sub').textContent='価格を読み込み中';remote();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&!$('lock').open)remote()})}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
